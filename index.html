@@ -711,6 +711,29 @@
 
             sections.forEach(section => observer.observe(section));
 
+            // Scroll Reveal Animation Observer
+            const revealElements = document.querySelectorAll('.section-title, .timeline-item, .project-card, .achievement-card, .contact-card, .contact-form');
+
+            const revealObserverOptions = {
+                root: null,
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, revealObserverOptions);
+
+            revealElements.forEach(el => {
+                el.classList.add('reveal-init');
+                revealObserver.observe(el);
+            });
+
             // Scroll to Top Button
             const scrollTopBtn = document.getElementById('scroll-top-btn');
             window.addEventListener('scroll', () => {

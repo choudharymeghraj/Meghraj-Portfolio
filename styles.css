@@ -172,10 +172,18 @@ section {
     font-weight: 800;
     font-family: var(--font-heading);
     background: var(--grad-primary);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-decoration: none;
     letter-spacing: -0.5px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 0.4s ease, background-position 0.4s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
+    letter-spacing: 0px;
+    background-position: right center;
 }
 
 .nav-logo-full { display: block; }
@@ -459,6 +467,7 @@ body.light .btn-primary {
     font-size: 0.75rem;
     color: var(--text-muted);
     font-weight: 500;
+    transition: var(--transition-smooth);
 }
 
 .terminal-body {
@@ -482,12 +491,23 @@ body.light .btn-primary {
 /* Section Titles */
 .section-title {
     font-size: 2.5rem;
-    margin-bottom: 4rem;
+    margin: 0 auto 4rem auto;
+    width: fit-content;
     text-align: center;
-    background: var(--grad-text);
+    background: var(--grad-text-animated);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     position: relative;
+    animation: textGradientFlow 12s linear infinite;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease, letter-spacing 0.4s ease;
+    cursor: default;
+}
+
+.section-title:hover {
+    transform: scale(1.05);
+    letter-spacing: 0.5px;
+    filter: drop-shadow(0 0 12px hsla(150, 90%, 55%, 0.35));
 }
 
 .section-title::after {
@@ -500,6 +520,13 @@ body.light .btn-primary {
     height: 3px;
     background: var(--grad-primary);
     border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.section-title:hover::after {
+    width: 100px;
+    background: var(--accent-secondary);
+    box-shadow: 0 0 8px var(--accent-secondary);
 }
 
 /* Skills Section Redesign with dynamic categories tab */
@@ -578,6 +605,12 @@ body.light .btn-primary {
 .skill-item h3 {
     font-size: 0.9rem;
     font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.skill-item:hover h3 {
+    color: var(--text-primary);
+    transform: scale(1.05);
 }
 
 /* Timeline Track */
@@ -641,6 +674,12 @@ body.light .btn-primary {
 .timeline-title h3 {
     font-size: 1.25rem;
     color: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+.timeline-item:hover .timeline-title h3 {
+    color: var(--accent-primary);
+    transform: translateX(5px);
 }
 
 .timeline-org {
@@ -725,6 +764,14 @@ body.light .filter-btn:hover, body.light .filter-btn.active {
     font-size: 1.3rem;
     margin-bottom: 0.75rem;
     color: var(--text-primary);
+    transition: var(--transition-smooth);
+    position: relative;
+    width: fit-content;
+}
+
+.project-card:hover h3 {
+    color: var(--accent-secondary);
+    transform: translateX(5px);
 }
 
 .project-card p {
@@ -800,6 +847,12 @@ body.light .filter-btn:hover, body.light .filter-btn.active {
 .achievement-card h3 {
     font-size: 1.15rem;
     margin-bottom: 0.75rem;
+    transition: var(--transition-smooth);
+}
+
+.achievement-card:hover h3 {
+    color: var(--accent-primary);
+    transform: translateY(-2px);
 }
 
 .achievement-card p {
@@ -877,11 +930,22 @@ body.light .filter-btn:hover, body.light .filter-btn.active {
     letter-spacing: 1px;
     color: var(--text-muted);
     margin-bottom: 0.15rem;
+    transition: var(--transition-smooth);
+}
+
+.contact-card:hover .contact-details h4 {
+    color: var(--accent-secondary);
+    letter-spacing: 1.5px;
 }
 
 .contact-details p {
     font-size: 0.95rem;
     font-weight: 700;
+    transition: var(--transition-smooth);
+}
+
+.contact-card:hover .contact-details p {
+    transform: translateX(2px);
 }
 
 .contact-form {
@@ -1111,4 +1175,30 @@ footer p {
     .skills-grid {
         grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     }
+}
+
+/* Scroll Reveal Base Styles */
+.reveal-init {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+}
+
+.reveal-init.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Slight scale variance for cards */
+.project-card.reveal-init, 
+.achievement-card.reveal-init,
+.timeline-item.reveal-init {
+    transform: translateY(30px) scale(0.98);
+}
+
+.project-card.reveal-init.revealed, 
+.achievement-card.reveal-init.revealed,
+.timeline-item.reveal-init.revealed {
+    transform: translateY(0) scale(1);
 }
