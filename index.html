@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Meghraj Choudhary's Professional Portfolio. Final Year CSE student at NIT Bhopal. Full-stack developer specializing in MERN apps, REST APIs, and algorithmic challenge solving.">
+    <meta name="keywords"
+        content="Meghraj Choudhary, Portfolio, Full-Stack Developer, CSE NIT Bhopal, React, Node.js, MERN, Web Developer, DSA">
+    <meta name="author" content="Meghraj Choudhary">
+    <title>Meghraj Choudhary | Portfolio</title>
+
+    <!-- Icons and Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.15.1/devicon.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Ambient Mouse spotlight -->
+    <div class="ambient-glow" id="ambient-glow"></div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Floating Capsule Navigation Header -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-btn" aria-label="Meghraj Choudhary Home">
+                <span class="nav-logo-full">Meghraj Choudhary</span>
+                <span class="nav-logo-short">MC</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="menu-toggle-btn" aria-label="Toggle navigation menu"
+                aria-expanded="false">
+                <i class="fas fa-bars" id="menu-icon"></i>
+            </button>
+
+            <ul class="nav-links" id="navigation-list">
+                <li><a href="#skills" class="nav-link"><i class="fas fa-tools"></i> Skills</a></li>
+                <li><a href="#experience" class="nav-link"><i class="fas fa-briefcase"></i> Timeline</a></li>
+                <li><a href="#projects" class="nav-link"><i class="fas fa-code-branch"></i> Projects</a></li>
+                <li><a href="#achievements" class="nav-link"><i class="fas fa-trophy"></i> Achievements</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <button class="theme-toggle" id="theme-mode-btn" aria-label="Toggle light and dark color theme">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Split Hero Section -->
+    <section class="hero" id="home" aria-label="Introduction">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- Left text column -->
+                <div class="hero-left">
+                    <div class="status-badge" id="avail-badge">
+                        <div class="status-dot"></div>
+                        <span>Open to Opportunities</span>
+                    </div>
+                    <h1 class="hero-title">Meghraj Choudhary</h1>
+
+                    <div class="typed-container">
+                        <p class="typed-text" id="intro-typing-text"></p>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary" id="hero-contact-btn"><i
+                                class="fas fa-paper-plane"></i> Hire Me</a>
+                        <a href="#projects" class="btn btn-secondary" id="hero-work-btn"><i
+                                class="fas fa-folder-open"></i> Projects</a>
+                    </div>
+                </div>
+
+                <!-- Right Simulated Terminal column -->
+                <div class="hero-right">
+                    <div class="terminal-mock glass-card" id="mock-terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">meghraj.json</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-line"><span class="term-key">"name"</span>: <span
+                                    class="term-str">"Meghraj Choudhary"</span>,</div>
+                            <div class="terminal-line"><span class="term-key">"role"</span>: <span
+                                    class="term-str">"Developer & Programmer"</span>,</div>
+                            <div class="terminal-line"><span class="term-key">"institute"</span>: <span
+                                    class="term-str">"NIT Bhopal"</span>,</div>
+                            <div class="terminal-line"><span class="term-key">"skills"</span>: [</div>
+                            <div class="terminal-line">&nbsp;&nbsp;<span class="term-val">"React"</span>, <span
+                                    class="term-val">"Node.js"</span>,</div>
+                            <div class="terminal-line">&nbsp;&nbsp;<span class="term-val">"MongoDB"</span>, <span
+                                    class="term-val">"C++"</span></div>
+                            <div class="terminal-line">],</div>
+                            <div class="terminal-line"><span class="term-key">"solved_dsa"</span>: <span
+                                    class="term-val">500</span>,</div>
+                            <div class="terminal-line"><span class="term-key">"status"</span>: <span
+                                    class="term-str">"seeking_opportunities"</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section with Category Tabs -->
+    <section id="skills" aria-label="Technical Skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+
+            <!-- Skill Category Tab Buttons -->
+            <div class="skills-tabs">
+                <button class="tab-btn active" data-tab="languages" id="tab-languages-btn">Languages & Frontend</button>
+                <button class="tab-btn" data-tab="backend" id="tab-backend-btn">Backend & Databases</button>
+                <button class="tab-btn" data-tab="workflows" id="tab-workflows-btn">Tools & Core</button>
+            </div>
+
+            <!-- Tab Panels Content -->
+            <div class="skills-container">
+                <!-- Pane 1: Languages and Frontend -->
+                <div class="skills-pane active" id="pane-languages">
+                    <div class="skills-grid">
+                        <div class="skill-item glass-card" id="skill-c">
+                            <i class="devicon-c-plain skill-icon"></i>
+                            <h3>C</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-cpp">
+                            <i class="devicon-cplusplus-plain skill-icon"></i>
+                            <h3>C++</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-js">
+                            <i class="devicon-javascript-plain skill-icon"></i>
+                            <h3>JavaScript</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-react">
+                            <i class="devicon-react-original skill-icon"></i>
+                            <h3>React</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-html">
+                            <i class="devicon-html5-plain skill-icon"></i>
+                            <h3>HTML5</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-css">
+                            <i class="devicon-css3-plain skill-icon"></i>
+                            <h3>CSS3</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-ejs">
+                            <i class="devicon-html5-plain skill-icon" style="color: #A30000;"></i>
+                            <h3>EJS</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pane 2: Backend and Databases -->
+                <div class="skills-pane" id="pane-backend">
+                    <div class="skills-grid">
+                        <div class="skill-item glass-card" id="skill-node">
+                            <i class="devicon-nodejs-plain skill-icon"></i>
+                            <h3>Node.js</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-express">
+                            <i class="devicon-express-original skill-icon"></i>
+                            <h3>Express.js</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-mongodb">
+                            <i class="devicon-mongodb-plain skill-icon"></i>
+                            <h3>MongoDB</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-mysql">
+                            <i class="devicon-mysql-plain skill-icon"></i>
+                            <h3>MySQL</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-rest">
+                            <i class="fas fa-exchange-alt skill-icon"></i>
+                            <h3>REST APIs</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pane 3: Workflows, Tools, and Core CS -->
+                <div class="skills-pane" id="pane-workflows">
+                    <div class="skills-grid">
+                        <div class="skill-item glass-card" id="skill-git">
+                            <i class="devicon-git-plain skill-icon"></i>
+                            <h3>Git</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-github">
+                            <i class="devicon-github-original skill-icon"></i>
+                            <h3>GitHub</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-vscode">
+                            <i class="devicon-visualstudio-plain skill-icon"></i>
+                            <h3>VS Code</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-postman">
+                            <i class="fas fa-paper-plane skill-icon" style="color: #FF6C37;"></i>
+                            <h3>Postman</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-dsa">
+                            <i class="fas fa-database skill-icon"></i>
+                            <h3>DSA</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-oop">
+                            <i class="fas fa-object-group skill-icon"></i>
+                            <h3>OOP</h3>
+                        </div>
+                        <div class="skill-item glass-card" id="skill-dbms">
+                            <i class="fas fa-server skill-icon"></i>
+                            <h3>DBMS</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Timeline (Thin track, without grades) -->
+    <section id="experience" aria-label="Education Timeline">
+        <div class="container">
+            <h2 class="section-title">Educational Journey</h2>
+
+            <div class="timeline" id="academic-timeline-track">
+                <!-- B.Tech -->
+                <div class="timeline-item glass-card" id="edu-college">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <h3>B.Tech in Computer Science and Engineering</h3>
+                            <span class="timeline-org">Maulana Azad National Institute of Technology (MANIT)</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <span class="loc">Bhopal, India</span>
+                            <span>2023 - 2027</span>
+                        </div>
+                    </div>
+                    <p class="timeline-desc">Final Year CSE Student. Engaging in advanced software engineering curricula
+                        including Data Structures, Algorithms, DBMS, and Object-Oriented Programming.</p>
+                </div>
+
+                <!-- Class 12 -->
+                <div class="timeline-item glass-card" id="edu-school-12">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <h3>CBSE Class XII</h3>
+                            <span class="timeline-org">Imperial Academy</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <span class="loc">Burhanpur, India</span>
+                            <span>Passed: 2023</span>
+                        </div>
+                    </div>
+                    <p class="timeline-desc">Completed Higher Secondary education under the Central Board of Secondary
+                        Education.</p>
+                </div>
+
+                <!-- Class 10 -->
+                <div class="timeline-item glass-card" id="edu-school-10">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <h3>CBSE Class X</h3>
+                            <span class="timeline-org">Macro Vision Academy</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <span class="loc">Burhanpur, India</span>
+                            <span>Passed: 2021</span>
+                        </div>
+                    </div>
+                    <p class="timeline-desc">Completed Secondary education under the Central Board of Secondary
+                        Education.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" aria-label="Projects Showcase">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+
+            <!-- Category Filter Buttons -->
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all" id="filter-all-btn">All Projects</button>
+                <button class="filter-btn" data-filter="web" id="filter-web-btn">Web Applications</button>
+                <button class="filter-btn" data-filter="systems" id="filter-systems-btn">Utility & Analytics</button>
+            </div>
+
+            <div class="projects-grid" id="projects-showcase-grid">
+                <!-- CarRental -->
+                <div class="project-card glass-card" data-category="web" id="project-carrental">
+                    <h3>CarRental</h3>
+                    <p>A full-stack MERN vehicle rental marketplace. Engineered end-to-end user dashboards for customers
+                        and fleet owners with JWT authentication, custom RESTful APIs, MongoDB inventory tracking,
+                        Razorpay payment gateway integration, and Cloud-based image upload via ImageKit.</p>
+                    <div class="project-tags">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>MongoDB</span>
+                        <span>Razorpay</span>
+                        <span>ImageKit</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/choudharymeghraj/CarRental" target="_blank"
+                            rel="noopener noreferrer" class="project-link-btn" aria-label="CarRental GitHub Repository">
+                            <i class="fab fa-github"></i> GitHub Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AirNest -->
+                <div class="project-card glass-card" data-category="web" id="project-airnest">
+                    <h3>AirNest</h3>
+                    <p>A full-stack property accommodation booking marketplace. Built structured MongoDB data models
+                        supporting category-based properties discovery and bookings. Integrated secure session-based
+                        authentication (Passport.js), Razorpay verification transaction rules, and Cloudinary uploads.
+                    </p>
+                    <div class="project-tags">
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>MongoDB</span>
+                        <span>EJS</span>
+                        <span>Passport.js</span>
+                        <span>Cloudinary</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/choudharymeghraj/AirNest" target="_blank" rel="noopener noreferrer"
+                            class="project-link-btn" aria-label="AirNest GitHub Repository">
+                            <i class="fab fa-github"></i> GitHub Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CoinSphere -->
+                <div class="project-card glass-card" data-category="systems" id="project-coinsphere">
+                    <h3>CoinSphere</h3>
+                    <p>A data-driven cryptocurrency analytics dashboard. Consumes CoinGecko REST endpoints for real-time
+                        token market values and currency conversions. Employs Chart.js, Chakra UI, Framer Motion, and
+                        integrates the Google Gemini API to drive dynamic AI market advisory recommendations.</p>
+                    <div class="project-tags">
+                        <span>React</span>
+                        <span>Chakra UI</span>
+                        <span>Chart.js</span>
+                        <span>Framer Motion</span>
+                        <span>Gemini API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/choudharymeghraj/CoinSphere" target="_blank"
+                            rel="noopener noreferrer" class="project-link-btn"
+                            aria-label="CoinSphere GitHub Repository">
+                            <i class="fab fa-github"></i> GitHub Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Weather Application -->
+                <div class="project-card glass-card" data-category="systems" id="project-weather">
+                    <h3>Weather Application</h3>
+                    <p>A clean, interactive real-time climate tracking tool. Constructed with pure frontend asynchronous
+                        JavaScript and OpenWeatherMap APIs to deliver instantaneous weather conditions, geographical
+                        coordinates, and local search features.</p>
+                    <div class="project-tags">
+                        <span>JavaScript</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>OpenWeatherMap API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/choudharymeghraj/Weather" target="_blank" rel="noopener noreferrer"
+                            class="project-link-btn" aria-label="Weather Application GitHub Repository">
+                            <i class="fab fa-github"></i> GitHub Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements & Certificates -->
+    <section id="achievements" aria-label="Achievements and Certifications">
+        <div class="container">
+            <h2 class="section-title">Achievements & Interests</h2>
+
+            <div class="achievements-grid">
+                <!-- DSA -->
+                <div class="achievement-card glass-card" id="ach-dsa">
+                    <div>
+                        <i class="fas fa-laptop-code achievement-icon"></i>
+                        <h3>500+ DSA Problems</h3>
+                        <p>Solved 500+ algorithmic structures and problem-solving puzzles across leading platforms
+                            including LeetCode and GeeksforGeeks.</p>
+                    </div>
+                </div>
+
+                <!-- Deloitte Cert -->
+                <div class="achievement-card glass-card" id="ach-deloitte">
+                    <div>
+                        <i class="fas fa-certificate achievement-icon"></i>
+                        <h3>Deloitte Tech Simulation</h3>
+                        <p>Completed the Deloitte Technology Job Simulation Certificate program (hosted via Forage)
+                            representing key industry-aligned technology validations.</p>
+                    </div>
+                    <a href="https://drive.google.com/file/d/18er6jS7hmLrhDWnmomKvYM3jms4_6Kw8/view" target="_blank"
+                        rel="noopener noreferrer" class="achievement-link"
+                        aria-label="Verify Deloitte Forage Certificate Link">
+                        Verify Certification <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+
+                <!-- NTSE -->
+                <div class="achievement-card glass-card" id="ach-ntse">
+                    <div>
+                        <i class="fas fa-award achievement-icon"></i>
+                        <h3>NTSE Stage 1 Qualified</h3>
+                        <p>Successfully cleared Stage 1 of the National Talent Search Examination, confirming analytical
+                            skill proficiency.</p>
+                    </div>
+                </div>
+
+                <!-- Interests -->
+                <div class="achievement-card glass-card" id="ach-interests">
+                    <div>
+                        <i class="fas fa-heart achievement-icon"></i>
+                        <h3>Hobbies & Interests</h3>
+                        <p>Actively engaged in discovering new Web Technologies, playing Cricket, and watching Movies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" aria-label="Contact Contact Info and Message Form">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+
+            <div class="contact-layout">
+                <!-- Details grid -->
+                <div class="contact-info">
+                    <a href="mailto:meghraj0903@gmail.com" class="contact-card glass-card" id="contact-email">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>meghraj0903@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="tel:+919131539192" class="contact-card glass-card" id="contact-phone">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+91 9131539192</p>
+                        </div>
+                    </a>
+
+                    <a href="https://linkedin.com/in/meghraj-choudhary" target="_blank" rel="noopener noreferrer"
+                        class="contact-card glass-card" id="contact-linkedin">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>LinkedIn</h4>
+                            <p>meghraj-choudhary</p>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/choudharymeghraj" target="_blank" rel="noopener noreferrer"
+                        class="contact-card glass-card" id="contact-github">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>GitHub</h4>
+                            <p>choudharymeghraj</p>
+                        </div>
+                    </a>
+
+                    <a href="https://leetcode.com/royalraj24" target="_blank" rel="noopener noreferrer"
+                        class="contact-card glass-card" id="contact-leetcode">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>LeetCode</h4>
+                            <p>royalraj24</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Form block -->
+                <form class="contact-form glass-card" id="contact-form-element"
+                    action="https://formspree.io/f/meghraj0903@gmail.com" method="POST" aria-label="Get in Touch Form">
+                    <div class="form-group">
+                        <input type="text" name="name" id="form-name" class="form-input" placeholder=" " required>
+                        <label for="form-name" class="form-label">Full Name</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" name="email" id="form-email" class="form-input" placeholder=" " required>
+                        <label for="form-email" class="form-label">Email Address</label>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea name="message" id="form-message" class="form-input" rows="6" placeholder=" "
+                            required></textarea>
+                        <label for="form-message" class="form-label">Your Message</label>
+                    </div>
+
+                    <!-- Antispam/Redirect settings -->
+                    <input type="hidden" name="_subject" value="New Portfolio Contact Form Submission">
+                    <div style="display:none">
+                        <input type="text" name="_gotcha">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="form-submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Top button -->
+    <button class="scroll-top" id="scroll-top-btn" aria-label="Scroll back to top of the page">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-notification-container"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Meghraj Choudhary. Built with clean semantic design and interactive elements.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ambient mouse glow
+            const glow = document.getElementById('ambient-glow');
+            window.addEventListener('mousemove', (e) => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            });
+
+            // Scroll progress bar
+            const progress = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', () => {
+                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalScroll > 0) {
+                    const percentage = (window.pageYOffset / totalScroll) * 100;
+                    progress.style.width = percentage + '%';
+                } else {
+                    progress.style.width = '0%';
+                }
+            });
+
+            // Theme Toggle
+            const themeBtn = document.getElementById('theme-mode-btn');
+            const themeIcon = document.getElementById('theme-icon');
+            const body = document.body;
+
+            function applyTheme(theme) {
+                if (theme === 'light') {
+                    body.classList.add('light');
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    body.classList.remove('light');
+                    themeIcon.className = 'fas fa-moon';
+                }
+                localStorage.setItem('theme', theme);
+            }
+
+            themeBtn.addEventListener('click', () => {
+                const newTheme = body.classList.contains('light') ? 'dark' : 'light';
+                applyTheme(newTheme);
+            });
+
+            // Default to dark theme unless light theme is explicitly saved
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            applyTheme(savedTheme);
+
+            // Mobile Navigation Toggle
+            const menuToggle = document.getElementById('menu-toggle-btn');
+            const menuIcon = document.getElementById('menu-icon');
+            const navList = document.getElementById('navigation-list');
+            let menuOpen = false;
+
+            menuToggle.addEventListener('click', () => {
+                menuOpen = !menuOpen;
+                navList.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', menuOpen);
+                if (menuOpen) {
+                    menuIcon.className = 'fas fa-times';
+                } else {
+                    menuIcon.className = 'fas fa-bars';
+                }
+            });
+
+            // Close mobile menu when nav link is clicked
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navList.classList.remove('active');
+                    menuIcon.className = 'fas fa-bars';
+                    menuOpen = false;
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Skills tab filtering logic
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.skills-pane');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const tabId = btn.getAttribute('data-tab');
+                    tabPanes.forEach(pane => {
+                        pane.classList.remove('active');
+                        if (pane.getAttribute('id') === `pane-${tabId}`) {
+                            pane.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // Project Categorization Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const category = btn.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (category === 'all' || cardCategory === category) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.95)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 200);
+                        }
+                    });
+                });
+            });
+
+            // Smooth typing simulation
+            const textToType = "Hi! I'm Meghraj Choudhary, a Computer Science undergraduate with a passion for coding, problem-solving, and building real-world projects.";
+            const speed = 25; // Speed in ms
+            let charIndex = 0;
+            const typingContainer = document.getElementById('intro-typing-text');
+
+            function typeText() {
+                if (charIndex < textToType.length) {
+                    typingContainer.innerHTML += textToType.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeText, speed);
+                }
+            }
+            typeText();
+
+            // Scroll Spy active navigation state
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-30% 0px -60% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+
+            // Scroll to Top Button
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Contact Form and success notifications (Toast)
+            const form = document.getElementById('contact-form-element');
+            const toastContainer = document.getElementById('toast-notification-container');
+
+            function showToast(message, type = 'success') {
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = `<i class="fas fa-check-circle"></i> <span>${message}</span>`;
+                toastContainer.appendChild(toast);
+
+                // Trigger reflow/animation
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 10);
+
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 400);
+                }, 4000);
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const submitBtn = document.getElementById('form-submit-btn');
+                const origContent = submitBtn.innerHTML;
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                const formData = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                    .then(response => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = origContent;
+                        if (response.ok) {
+                            showToast('Thank you! Your message was sent successfully.');
+                            form.reset();
+                        } else {
+                            showToast('Oops! There was a problem sending your message.');
+                        }
+                    })
+                    .catch(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = origContent;
+                        showToast('Oops! Network error occurred. Please try again.');
+                    });
+            });
+        });
+    </script>
+</body>
+
+</html>
